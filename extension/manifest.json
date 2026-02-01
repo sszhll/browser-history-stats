@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "浏览器历史统计",
+  "version": "1.0.0",
+  "description": "将浏览器历史记录同步到本地网页进行分析统计",
+  "permissions": [
+    "history",
+    "storage",
+    "downloads"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "浏览器历史统计"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost:*/*", "http://127.0.0.1:*/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

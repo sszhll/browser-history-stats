@@ -1,0 +1,5 @@
+<!-- SVG icon placeholder for 48x48 -->
+<svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" fill="#3b82f6" rx="10"/>
+  <path d="M12 24h24M12 18h24M12 30h18" stroke="white" stroke-width="3" stroke-linecap="round"/>
+</svg>
