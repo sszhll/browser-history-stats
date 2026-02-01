@@ -11,6 +11,7 @@ import { BarChart } from '@/components/charts/BarChart'
 import { PieChart } from '@/components/charts/PieChart'
 import { SimpleKeywordList } from '@/components/charts/SimpleKeywordList'
 import { Heatmap } from '@/components/charts/Heatmap'
+import { AnimatedStat } from '@/components/stats/AnimatedStat'
 import type { HistoryItem, OverallStats } from '@/types'
 import { formatDate, formatNumber } from '@/lib/utils'
 
@@ -179,11 +180,11 @@ export default function Home() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+      <main className="min-h-screen">
         <div className="container mx-auto px-4 py-8 flex items-center justify-center min-h-screen">
           <div className="text-center">
-            <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <p className="text-slate-600 dark:text-slate-400">加载数据中...</p>
+            <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <p className="text-[rgb(var(--text-secondary))]">加载数据中...</p>
           </div>
         </div>
       </main>
@@ -192,7 +193,7 @@ export default function Home() {
 
   if (!hasData) {
     return (
-      <main className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+      <main className="min-h-screen">
         <div className="container mx-auto px-4 py-8">
           <header className="mb-8 text-center">
             <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-2">
@@ -296,7 +297,7 @@ export default function Home() {
   const hourStats = calculateHourStats(filteredItems)
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+    <main className="min-h-screen">
       <div className="container mx-auto px-4 py-8">
         {/* 页面头部 */}
         <header className="mb-8">
@@ -323,43 +324,25 @@ export default function Home() {
         {/* 统计卡片 */}
         {stats && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>总访问次数</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <CardTitle className="text-3xl">{formatNumber(stats.totalVisits)}</CardTitle>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>访问域名数</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <CardTitle className="text-3xl">{formatNumber(stats.totalDomains)}</CardTitle>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>最活跃一天</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-1">
-                  <CardTitle className="text-xl">{stats.mostActiveDay.date}</CardTitle>
-                  <p className="text-sm text-slate-500">{formatNumber(stats.mostActiveDay.count)} 次访问</p>
-                </div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>最常访问</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <CardTitle className="text-xl truncate" title={stats.topDomain}>
-                  {stats.topDomain || '-'}
-                </CardTitle>
-              </CardContent>
-            </Card>
+            <AnimatedStat
+              label="总访问次数"
+              value={stats.totalVisits}
+              trend={dailyStats.slice(-7).map(d => d.count)}
+            />
+            <AnimatedStat
+              label="访问域名数"
+              value={stats.totalDomains}
+            />
+            <AnimatedStat
+              label="最活跃一天"
+              value={stats.mostActiveDay.count}
+              suffix="次"
+            />
+            <AnimatedStat
+              label="Top 域名"
+              value={domainStats[0]?.count || 0}
+              suffix="次"
+            />
           </div>
         )}
 

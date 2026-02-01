@@ -2,58 +2,149 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ========================================
+   DESIGN SYSTEM - Dark Theme Primary
+   ======================================== */
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    /* === 基础色板 - Monochromatic === */
+    --bg-primary: 10 10 10;           /* #0a0a0a 深黑主背景 */
+    --bg-secondary: 21 21 21;         /* #151515 次级背景 */
+    --bg-tertiary: 31 31 31;          /* #1f1f1f 第三级背景 */
+
+    --text-primary: 255 255 255;      /* #ffffff 纯白文字 */
+    --text-secondary: 163 163 163;    /* #a3a3a3 灰色文字 */
+    --text-tertiary: 102 102 102;     /* #666666 深灰文字 */
+
+    /* === 强调色 - Electric Accent === */
+    --accent-primary: 0 255 136;      /* #00ff88 电光绿 */
+    --accent-secondary: 0 204 110;    /* #00cc6e 深绿 */
+    --accent-glow: 0 255 136 / 0.2;   /* 发光效果 */
+
+    /* === 数据可视化色谱 === */
+    --data-1: 0 255 136;    /* #00ff88 电光绿 */
+    --data-2: 0 212 255;    /* #00d4ff 青蓝 */
+    --data-3: 0 136 255;    /* #0088ff 天蓝 */
+    --data-4: 99 102 241;   /* #6366f1 靛蓝 */
+    --data-5: 168 85 247;   /* #a855f7 紫色 */
+    --data-6: 236 72 153;   /* #ec4899 粉红 */
+
+    /* === 边框与分割 === */
+    --border-subtle: 255 255 255 / 0.08;
+    --border-normal: 255 255 255 / 0.12;
+    --border-strong: 255 255 255 / 0.20;
+
+    /* === 映射到 shadcn/ui 变量 === */
+    --background: var(--bg-primary);
+    --foreground: var(--text-primary);
+
+    --card: var(--bg-secondary);
+    --card-foreground: var(--text-primary);
+
+    --popover: var(--bg-secondary);
+    --popover-foreground: var(--text-primary);
+
+    --primary: var(--accent-primary);
+    --primary-foreground: var(--bg-primary);
+
+    --secondary: var(--bg-tertiary);
+    --secondary-foreground: var(--text-primary);
+
+    --muted: var(--bg-tertiary);
+    --muted-foreground: var(--text-secondary);
+
+    --accent: var(--accent-primary);
+    --accent-foreground: var(--bg-primary);
+
+    --destructive: 239 68 68;  /* #ef4444 红色保持不变 */
+    --destructive-foreground: var(--text-primary);
+
+    --border: var(--border-normal);
+    --input: var(--border-normal);
+    --ring: var(--accent-primary);
+
     --radius: 0.5rem;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+  /* Light theme (optional, 低优先级) */
+  .light {
+    --bg-primary: 250 250 250;
+    --bg-secondary: 255 255 255;
+    --bg-tertiary: 245 245 245;
+
+    --text-primary: 10 10 10;
+    --text-secondary: 115 115 115;
+    --text-tertiary: 163 163 163;
+
+    --accent-primary: 0 102 255;  /* #0066ff 蓝色 */
+    --accent-secondary: 0 82 204;
+    --accent-glow: 0 102 255 / 0.2;
+
+    --border-subtle: 0 0 0 / 0.08;
+    --border-normal: 0 0 0 / 0.12;
+    --border-strong: 0 0 0 / 0.20;
   }
 }
+
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
 
 @layer base {
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
   }
+
+  /* 平滑过渡 */
+  * {
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* 等宽数字 */
+  .tabular-nums {
+    font-feature-settings: 'tnum' on;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 标题使用 display 字体 */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* 正文使用 body 字体 */
+  body {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;  /* 15px */
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* ========================================
+   BACKGROUND EFFECTS
+   ======================================== */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    /* 噪点纹理 */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E"),
+    /* 微妙网格 */
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+  pointer-events: none;
+  z-index: -1;
 }

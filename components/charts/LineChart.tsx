@@ -11,6 +11,7 @@ import {
   Legend
 } from 'recharts'
 import type { ChartDataPoint } from '@/types'
+import { CHART_COLORS, CHART_THEME } from './config'
 
 interface LineChartProps {
   data: ChartDataPoint[]
@@ -30,29 +31,34 @@ export function LineChart({
   yKey2,
   width = '100%',
   height = 400,
-  color = '#3b82f6',
-  color2 = '#8b5cf6'
+  color = CHART_COLORS[0],
+  color2 = CHART_COLORS[1]
 }: LineChartProps) {
   return (
     <ResponsiveContainer width={width} height={height}>
       <RechartsLineChart data={data} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-        <CartesianGrid strokeDasharray="3 3" className="stroke-slate-200 dark:stroke-slate-700" />
+        <CartesianGrid
+          strokeDasharray="3 3"
+          stroke={CHART_THEME.grid.stroke}
+          strokeWidth={CHART_THEME.grid.strokeWidth}
+        />
         <XAxis
           dataKey={xKey}
-          className="text-xs"
-          tick={{ fill: 'currentColor' }}
-          stroke="currentColor"
+          stroke={CHART_THEME.axis.stroke}
+          tick={{ fill: CHART_THEME.axis.fill, fontSize: CHART_THEME.axis.fontSize }}
+          axisLine={{ strokeWidth: 0.5 }}
         />
         <YAxis
-          tick={{ fill: 'currentColor' }}
-          stroke="currentColor"
+          stroke={CHART_THEME.axis.stroke}
+          tick={{ fill: CHART_THEME.axis.fill, fontSize: CHART_THEME.axis.fontSize }}
+          axisLine={{ strokeWidth: 0.5 }}
           width={60}
         />
         <Tooltip
           contentStyle={{
-            backgroundColor: 'hsl(var(--card))',
-            border: '1px solid hsl(var(--border))',
-            borderRadius: '0.5rem'
+            backgroundColor: CHART_THEME.tooltip.backgroundColor,
+            border: CHART_THEME.tooltip.border,
+            borderRadius: CHART_THEME.tooltip.borderRadius,
           }}
         />
         {yKey2 && <Legend />}

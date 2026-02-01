@@ -12,14 +12,14 @@ interface HeatmapProps {
   maxCount?: number
 }
 
-// 颜色梯度：从浅蓝到深蓝
+// 颜色梯度：从背景色到电光绿
 const getColor = (value: number, max: number): string => {
-  if (max === 0) return '#f1f5f9'
+  if (max === 0) return 'rgb(var(--bg-secondary))'
   const ratio = value / max
-  // 使用 HSL 实现蓝色渐变
-  const lightness = 95 - ratio * 50 // 从 95% 降到 45%
-  const saturation = 70 + ratio * 30 // 从 70% 降到 100%
-  return `hsl(221, ${saturation}%, ${lightness}%)`
+  // 使用 HSL 实现绿色渐变 (157° = 电光绿的色相)
+  const lightness = 95 - ratio * 50  // 95% -> 45%
+  const saturation = 70 + ratio * 30 // 70% -> 100%
+  return `hsl(157, ${saturation}%, ${lightness}%)`
 }
 
 export function Heatmap({
@@ -61,9 +61,9 @@ export function Heatmap({
   return (
     <div className="flex flex-col items-center gap-4" style={{ width }}>
       {/* 图例 */}
-      <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+      <div className="flex items-center gap-2 text-sm text-[rgb(var(--text-secondary))]">
         <span>少</span>
-        <div className="flex gap-0.5">
+        <div className="flex gap-1">
           {[0, 0.25, 0.5, 0.75, 1].map((ratio, i) => (
             <div
               key={i}
@@ -76,9 +76,9 @@ export function Heatmap({
       </div>
 
       {/* 热力图 */}
-      <div className="flex">
+      <div className="flex gap-2">
         {/* 左侧星期标签 */}
-        <div className="flex flex-col justify-around pr-2 text-xs text-slate-500">
+        <div className="flex flex-col justify-around text-xs text-[rgb(var(--text-tertiary))]">
           {days.map(day => (
             <div key={day} className="h-7 flex items-center">{day}</div>
           ))}
@@ -86,7 +86,7 @@ export function Heatmap({
 
         {/* 热力图网格 */}
         <div
-          className="grid"
+          className="grid gap-[2px]"
           style={{
             gridTemplateColumns: `repeat(24, ${cellSize}px)`,
             gridTemplateRows: `repeat(7, ${cellSize}px)`
@@ -96,7 +96,7 @@ export function Heatmap({
             row.map((count, hourIndex) => (
               <div
                 key={`${dayIndex}-${hourIndex}`}
-                className="rounded-sm cursor-pointer transition-transform hover:scale-110"
+                className="rounded-sm cursor-pointer transition-all duration-300 hover:scale-125 hover:shadow-glow"
                 style={{
                   backgroundColor: getColor(count, maxValue),
                   width: cellSize - 2,
@@ -110,7 +110,7 @@ export function Heatmap({
       </div>
 
       {/* 底部时间标签 */}
-      <div className="flex gap-1 text-xs text-slate-500 w-full justify-center">
+      <div className="flex gap-1 text-xs text-[rgb(var(--text-tertiary))] w-full justify-center">
         {hours.filter(h => h % 3 === 0).map(hour => (
           <div key={hour} className="w-[calc((100%-12px)/8)] text-center">
             {hour}:00

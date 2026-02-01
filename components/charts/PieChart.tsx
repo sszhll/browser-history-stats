@@ -9,6 +9,7 @@ import {
   Legend
 } from 'recharts'
 import type { ChartDataPoint } from '@/types'
+import { CHART_COLORS, CHART_THEME } from './config'
 
 interface PieChartProps {
   data: ChartDataPoint[]
@@ -21,18 +22,13 @@ interface PieChartProps {
   outerRadius?: number
 }
 
-const DEFAULT_COLORS = [
-  '#3b82f6', '#8b5cf6', '#ec4899', '#f97316', '#14b8a6',
-  '#06b6d4', '#6366f1', '#f43f5e', '#22c55e', '#eab308'
-]
-
 export function PieChart({
   data,
   nameKey,
   dataKey,
   width = '100%',
   height = 400,
-  colors = DEFAULT_COLORS,
+  colors = CHART_COLORS,
   innerRadius = 0,
   outerRadius = 80
 }: PieChartProps) {
@@ -56,9 +52,9 @@ export function PieChart({
         </Pie>
         <Tooltip
           contentStyle={{
-            backgroundColor: 'hsl(var(--card))',
-            border: '1px solid hsl(var(--border))',
-            borderRadius: '0.5rem'
+            backgroundColor: CHART_THEME.tooltip.backgroundColor,
+            border: CHART_THEME.tooltip.border,
+            borderRadius: CHART_THEME.tooltip.borderRadius,
           }}
         />
         <Legend />
